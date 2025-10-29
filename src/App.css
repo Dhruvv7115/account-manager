@@ -1,0 +1,54 @@
+/* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Smooth transitions */
+.btn, .form-control, .card {
+	transition: all 0.3s ease;
+}
+
+/* Form control focus states */
+.form-control:focus {
+	border-color: #667eea;
+	box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15);
+}
+
+/* Button hover effects */
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+/* Card hover effect */
+.card {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Nav link hover */
+.nav-link:hover {
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 50px;
+}
+
+/* Smooth page transitions */
+main {
+	animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
