@@ -5,20 +5,20 @@ import { useAuth } from "../AuthContext";
 export default function Login() {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	const [err, setErr] = useState(null);
+	const [err, setErr] = useState<string>("");
 	const [loading, setLoading] = useState(false);
 	const { login } = useAuth();
 	const nav = useNavigate();
 
 	const submit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		setErr(null);
+		setErr("");
 		setLoading(true);
 
 		setTimeout(() => {
 			const res = login(email, password);
 			setLoading(false);
-			if (!res.success) return setErr(res?.message || "Login failed");
+			if (!res.success) return setErr("Login failed");
 			nav("/profile");
 		}, 500);
 	};
@@ -34,7 +34,7 @@ export default function Login() {
 					style={{
 						background: "rgba(255,255,255,0.95)",
 						backdropFilter: "blur(10px)",
-						minWidth: "500px"
+						minWidth: "500px",
 					}}
 				>
 					<div className="card-body p-5">
